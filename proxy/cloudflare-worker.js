@@ -18,8 +18,9 @@ const TORBOX_HOST = 'api.torbox.app';
 // `torbox_custom_parsers`) — requests to hosts outside this list are rejected.
 const ALLOWED_HOSTS = new Set([
   TORBOX_HOST,
+  'jacred.su',
+  'jac-red.ru',
   'jr.maxvol.pro',
-  'jacred.xyz',
 ]);
 
 const ALLOWED_METHODS = new Set(['GET', 'POST', 'HEAD']);
