@@ -31,7 +31,7 @@ Current version: **51.2.15**
 `Settings` → `TorBox`:
 
 - **CORS proxy URL** — the proxy all requests go through. The reference proxy is built in; a URL you enter always takes precedence. Note: the proxy can see your API key, so only use a proxy you trust (HTTPS strongly recommended).
-- **API key** — your TorBox API key. A default key is baked in so the plugin works out of the box; a key you enter always takes precedence.
+- **API key** — your TorBox API key. **Required:** no key is built in, so enter your own from your [torbox.app](https://torbox.app) account settings. Without it torrent search still works, but the cache check, playback and downloads do not.
 
 Advanced parameters (quality/audio/codec priority, excluded trackers, status polling, video extensions, custom parsers, debug and diagnostics) are hidden from the UI and run on sensible defaults. If needed, they can be overridden via the corresponding `torbox_*` keys in `localStorage`.
 
