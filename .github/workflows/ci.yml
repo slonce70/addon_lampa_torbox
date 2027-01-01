@@ -7,7 +7,9 @@ on:
 
 jobs:
   validate-and-test:
-    runs-on: ubuntu-latest
+    # Playwright 1.58.2 (pinned in package.json) does not support ubuntu-26.04,
+    # which ubuntu-latest now points to. Bump both together.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
