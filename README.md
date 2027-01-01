@@ -4,11 +4,11 @@
 
 A plugin for [Lampa](https://lampa.mx) that adds torrent streaming via [TorBox.app](https://torbox.app) right from the movie/series card.
 
-Current version: **51.2.14**
+Current version: **51.2.15**
 
 ## Features
 
-- 🔍 Torrent search via public parsers (MaxVol, Jacred) with failover and automatic cooldown for unavailable ones
+- 🔍 Torrent search via public parsers (Jacred, Jac-Red, MaxVol) with failover and automatic cooldown for unavailable ones
 - ⚡ TorBox cache check: instantly see which torrents are cached (⚡) and which are not (☁️), plus a "cached only" toggle
 - 🎛 Filters (quality, video type, voiceover, audio language, codecs, tracker) and sorting (seeders, size, date)
 - 📺 Series: episode list, watched-episode tracking, "Continue watching" panel

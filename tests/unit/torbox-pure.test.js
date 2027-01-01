@@ -733,7 +733,7 @@ test('security and failover guards are present in plugin source', () => {
   assert.match(plugin, /function normalizeParserResults/);
   assert.match(plugin, /if \(normalized\.validCount > 0\)/);
   assert.match(plugin, /ParserHealth\.markFailure/);
-  assert.match(plugin, /PUBLIC_PARSER_TIMEOUT_MS: 5 \* 1000/);
+  assert.match(plugin, /PUBLIC_PARSER_TIMEOUT_MS: 20 \* 1000/);
   assert.match(plugin, /TORBOX_API_TIMEOUT_MS: 20 \* 1000/);
 });
 
@@ -797,4 +797,18 @@ test('UI fixes (cached-toggle active style + finalizing state) are present in pl
   assert.match(plugin, /if \(phase === 'finalizing'\)/);
   assert.match(plugin, /translate\('torbox_loading_finalizing'\)/);
   assert.match(plugin, /torbox_loading_finalizing:\s*{/);
+});
+
+test('every public parser host is allowed by the CORS worker', () => {
+  const root = path.resolve(__dirname, '..', '..');
+  const plugin = fs.readFileSync(path.join(root, 'torbox-lampa-plugin.js'), 'utf8');
+  const worker = fs.readFileSync(path.join(root, 'proxy', 'cloudflare-worker.js'), 'utf8');
+
+  const parsersBlock = plugin.match(/const PUBLIC_PARSERS = \[([\s\S]*?)\n  \];/)[1];
+  const hosts = Array.from(parsersBlock.matchAll(/url: '([^'/]+)/g), (m) => m[1]);
+  const allowedBlock = worker.match(/const ALLOWED_HOSTS = new Set\(\[([\s\S]*?)\]\);/)[1];
+  const allowed = new Set(Array.from(allowedBlock.matchAll(/'([^']+)'/g), (m) => m[1]));
+
+  assert.ok(hosts.length > 0, 'PUBLIC_PARSERS should not be empty');
+  hosts.forEach((host) => assert.ok(allowed.has(host), `${host} is missing from worker ALLOWED_HOSTS`));
 });

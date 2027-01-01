@@ -14,7 +14,7 @@
  * --------------------------------------------------------------------- */
 
 try {
-  console.log('[TorBox] boot strap', '51.2.14');
+  console.log('[TorBox] boot strap', '51.2.15');
   (function () {
   'use strict';
 
@@ -24,13 +24,13 @@ try {
   window[PLUGIN_FLAG] = true;
 
   // ───────────────────────────── Constants / Config ─────────────────────────────
-  const VERSION = '51.2.14';
+  const VERSION = '51.2.15';
 
   const CONST = {
     CACHE_LIMIT: 128,
     CACHE_TTL_MS: 10 * 60 * 1000, // 10 minutes
     TORBOX_API_TIMEOUT_MS: 20 * 1000, // 20 seconds
-    PUBLIC_PARSER_TIMEOUT_MS: 5 * 1000, // 5 seconds
+    PUBLIC_PARSER_TIMEOUT_MS: 20 * 1000, // 20 seconds (jac-red.ru regularly needs 5-16s)
     PARSER_COOLDOWN_MS: 15 * 60 * 1000, // 15 minutes
     TRACKING_POLL_INTERVAL_MS: 10 * 1000, // 10 seconds
     MAX_DRAW_ITEMS: 300, // Guard against very large result sets
@@ -47,9 +47,11 @@ try {
 
   const PUBLIC_PARSERS = [
     // These are TorBox-compatible tracker indexer gateways frequently used by Lampa plugins.
-    // If one is down, the next will be tried.
+    // If one is down, the next will be tried. Keep the hosts in sync with
+    // ALLOWED_HOSTS in proxy/cloudflare-worker.js, otherwise the proxy answers 403.
+    { name: 'Jacred', url: 'jacred.su', key: '' },
+    { name: 'Jac-Red', url: 'jac-red.ru', key: '' },
     { name: 'MaxVol', url: 'jr.maxvol.pro', key: '' },
-    { name: 'Jacred', url: 'jacred.xyz', key: '' },
   ];
 
   const ICON =
